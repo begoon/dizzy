@@ -22,6 +22,8 @@
 Снимки сделаны на эмуляторе [rk86-js](https://github.com/begoon/rk86-js), цвета -
 схема Толкалина.
 
+Видео: [полное прохождение на YouTube](https://youtu.be/VvE0HQPZvzo), 12 минут.
+
 ```
 just          # сборка, сравнение с оригиналом, тесты
 just build    # build/dizzy.rkr, .lst, .sym
