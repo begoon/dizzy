@@ -153,6 +153,28 @@ export class Machine {
     this.run(() => !this.keys.length);
   }
 
+  /**
+   * Plays a recording (tests/playthrough.keys) from here to its last key or to
+   * the exit, calling `watch` whenever the main loop begins. Returns the number
+   * of keys left.
+   */
+  play(recording: string, watch: () => void = () => {}): number {
+    const codes: Record<string, number> = {
+      L: KEY.left, R: KEY.right, U: KEY.up, Z: KEY.z, X: KEY.x, F: KEY.fire,
+      ".": NONE,
+    };
+    for (const line of recording.split("\n"))
+      if (!line.startsWith(";"))
+        for (const [, key, count] of line.matchAll(/(\S)(\d+)/g))
+          for (let i = 0; i < +count; i++) this.keys.push(codes[key]);
+    while (this.keys.length && !this.exited) {
+      this.run(() => this.cpu.pc === this.loop || !this.keys.length);
+      if (this.cpu.pc === this.loop) watch();
+    }
+    if (!this.exited) this.run(() => false);
+    return this.keys.length;
+  }
+
   hold(key: number, frames: number) {
     this.held = key;
     this.frames(frames);

@@ -19,5 +19,10 @@ verify: build
 test: install
     bun test
 
+# the whole game as build/playthrough.mp4; needs ../rk86-js, ffmpeg and uv
+video: install
+    mkdir -p build
+    bun tools/record.ts build/playthrough.mp4
+
 clean:
     rm -rf build node_modules
