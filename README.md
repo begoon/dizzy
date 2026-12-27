@@ -23,6 +23,7 @@
 схема Толкалина.
 
 Видео: [полное прохождение на YouTube](https://youtu.be/VvE0HQPZvzo), 12 минут.
+[Карта всех комнат](docs/WALKTHROUGH.md#карта) с предметами и яблоками.
 
 ```
 just          # сборка, сравнение с оригиналом, тесты
@@ -30,6 +31,7 @@ just build    # build/dizzy.rkr, .lst, .sym
 just verify   # побайтное сравнение с original/dizzy75.rkr
 just test     # тесты поведения
 just video    # прохождение целиком в build/playthrough.mp4
+just map      # карта всех комнат, docs/images/map.png
 ```
 
 Нужны [bun](https://bun.sh) и [just](https://just.systems). Ассемблер
@@ -62,6 +64,7 @@ just video    # прохождение целиком в build/playthrough.mp4
 | `tests/` | тесты |
 | `tests/playthrough.keys` | игра от начала до конца, одни нажатия клавиш |
 | `tools/record.ts` | видео из этой записи |
+| `tools/map.ts` | карта всех комнат одной картинкой |
 | `tests/rk86/` | процессор и Монитор из [rk86-js](https://github.com/begoon/rk86-js) |
 
 ## Проверка
@@ -81,7 +84,8 @@ just video    # прохождение целиком в build/playthrough.mp4
 Радио-86РК игра в рамках этой работы не запускалась.
 
 Для `just video` нужны ещё ffmpeg, [uv](https://docs.astral.sh/uv/) и
-[rk86-js](https://github.com/begoon/rk86-js) в соседнем каталоге. Таймера ВИ53
+[rk86-js](https://github.com/begoon/rk86-js) в соседнем каталоге, для `just map` -
+только rk86-js. Таймера ВИ53
 в этом эмуляторе нет, поэтому звук в видео построен по числам, которые игра
 в него пишет, и с настоящей машиной не сверялся.
 

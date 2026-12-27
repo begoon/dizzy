@@ -24,5 +24,9 @@ video: install
     mkdir -p build
     bun tools/record.ts build/playthrough.mp4
 
+# docs/images/map.png, all the rooms on one picture; needs ../rk86-js
+map: install
+    bun tools/map.ts docs/images/map.png
+
 clean:
     rm -rf build node_modules
